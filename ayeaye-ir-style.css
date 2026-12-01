@@ -1,0 +1,95 @@
+:root {
+  --ink: #251f21;
+  --ink-2: #585254;
+  --hairline: #eae9ea;
+  --teal: #73a89a;
+  --page: #ffffff;
+  --sand: #f4efec;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--sand); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px; line-height: 1.6;
+}
+header.hero, main, footer {
+  max-width: 760px; margin: 0 auto; padding: 0 20px;
+}
+header.hero { padding-top: 32px; }
+h1 { font-size: 34px; letter-spacing: -0.025em; margin: 0 0 4px; }
+h2 { font-size: 21px; letter-spacing: -0.025em; margin: 36px 0 12px; }
+h3 { margin: 0; font-size: 17px; }
+.count-line { color: var(--teal); font-weight: 600; margin: 0 0 12px; }
+.intro { max-width: 60ch; }
+.mascot { margin: 16px 0 8px; }
+.mascot img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 16px; }
+.mascot figcaption, .hint, .pending, .place, .count, .zenodo-pending, footer {
+  color: var(--ink-2); font-size: 13px;
+}
+label { display: block; font-weight: 600; margin: 0 0 6px; }
+input[type="search"] {
+  width: 100%; padding: 10px 12px; font-size: 15px;
+  border: 1px solid var(--hairline); border-radius: 6px; background: var(--page); color: var(--ink);
+}
+input[type="search"]:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+main section {
+  background: var(--page); border: 1px solid var(--hairline); border-radius: 16px;
+  padding: 20px; margin: 20px 0;
+}
+.dial { margin-top: 14px; }
+.dial fieldset { border: 0; padding: 0; margin: 0; }
+.dial legend { font-weight: 600; padding: 0 0 6px; }
+.dial-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.dial-buttons button, .refbtn, #clearSearch {
+  padding: 8px 14px; min-height: 40px; font-size: 14px; cursor: pointer;
+  border: 1px solid var(--hairline); border-radius: 6px; background: var(--page); color: var(--ink);
+}
+.dial-buttons button[aria-pressed="true"] {
+  background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600;
+}
+.results { display: grid; gap: 14px; margin-top: 10px; }
+@media (min-width: 768px) { .results { grid-template-columns: 1fr 1fr; } }
+.card {
+  border: 1px solid var(--hairline); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.card-ref { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.place { margin: 2px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--hairline); color: var(--ink-2); font-size: 12px;
+}
+.curve { margin: 10px 0; }
+.curve svg {
+  display: block; width: 100%; max-width: 420px; height: 80px;
+  border: 1px solid var(--hairline); border-radius: 8px; background: var(--page);
+}
+.curve-line { fill: none; stroke: var(--teal); stroke-width: 2; }
+.curve-floor { stroke: var(--hairline); stroke-dasharray: 4 4; }
+.curve figcaption { color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+.why { margin: 6px 0 0; font-size: 13px; color: var(--teal); font-weight: 600; }
+.why span { color: var(--ink-2); font-weight: 400; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.zenodo { color: var(--teal); font-weight: 600; }
+.note {
+  background: var(--sand); border-radius: 8px; padding: 12px 14px; margin-top: 12px;
+}
+.empty { margin-top: 14px; }
+footer { padding: 12px 20px 40px; }
+a { color: var(--teal); }
+
+/* Layout tightening (1 Dec) */
+header.hero h1 { text-align: center; }
+main h2 { margin-bottom: 0; }
+main label[for="q"] { margin-top: 0; padding-top: 0; display: block; }
+main p { margin-bottom: 0; }
+
+
+
+/* Mascot lockup (1 Dec) */
+.searchhead { display: flex; align-items: center; gap: 10px; }
+.searchhead img { height: 47px; width: auto; display: block; }
+.searchhead h2 { margin: 0; }
+.searchhead label { display: block; margin: 0; }
+.searchhead { margin-bottom: 10px; }

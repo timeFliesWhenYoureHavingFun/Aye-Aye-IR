@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aye-Aye-IR: the acoustics of monuments</title>
+<meta name="description" content="An open database of acoustic impulse responses captured in monuments and culturally significant spaces. Part of the LiMIR project.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Aye-Aye-IR</h1>
+</header>
+
+<main>
+  <section aria-labelledby="searchHeading">
+    <div class="searchhead">
+      <img src="ayeaye-face.png" alt="Aye-aye mascot">
+      <div>
+        <h2 id="searchHeading">Search by vibe and jargon</h2>
+        <label for="q">Describe a sound or a place</label>
+      </div>
+    </div>
+    <input type="search" id="q" autocomplete="off">
+
+    <div id="dial" class="dial" hidden>
+      <fieldset>
+        <legend id="dialLegend">Spaces similar to the reference, by</legend>
+        <div class="dial-buttons" role="group" aria-label="Similarity criterion">
+          <button type="button" data-criterion="reverb" aria-pressed="true">Reverb time</button>
+          <button type="button" data-criterion="material" aria-pressed="false">Material</button>
+          <button type="button" data-criterion="size" aria-pressed="false">Size</button>
+          <button type="button" data-criterion="character" aria-pressed="false">Character</button>
+        </div>
+      </fieldset>
+      <p class="hint">Same search, one dial: flip it and the order follows your definition of similar.</p>
+    </div>
+
+    <p class="count" id="resultCount" role="status" aria-live="polite"></p>
+    <div id="empty" class="empty" hidden>
+      <p><strong>No spaces match.</strong> Try fewer words, or a vibe like "stone", "echo" or "intimate".</p>
+      <button type="button" id="clearSearch">Clear search</button>
+    </div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section aria-labelledby="aboutHeading">
+    <h2 id="aboutHeading">About the collection</h2>
+    <p>Each impulse response preserves the unique reverberant fingerprint of a site, from sacred and
+    heritage buildings to unusual listening environments. Convolving any dry sound with one of these
+    recordings places that sound inside the space.</p>
+    <p>Every space is published as its own citable record on Zenodo under CC-BY 4.0, with descriptive
+    metadata in a controlled vocabulary, so the collection stays searchable by people and usable as
+    training and evaluation material for acoustic machine learning.
+    Cite as: LiMIR (2026). Aye-Aye-IR [Data set]. Zenodo.</p>
+    <aside class="note">
+      <strong>Archive in progress.</strong> Zenodo uploads complete this week, one record per space.
+      Each DOI appears on its card here the moment it is live, and the frozen Zenodo versions keep
+      this live catalogue citable.
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <p>Metadata vocabulary and first space published 1 Dec 2026. Recordings by the LiMIR project,
+  openly licensed CC-BY 4.0. Source and updates: <a href="https://zenodo.org">zenodo.org</a>.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
