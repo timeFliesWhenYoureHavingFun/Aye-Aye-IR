@@ -1,4 +1,4 @@
-const SPACES = [
+window.SPACES = [
   {
     "id": "001",
     "name": "EMPAC Studio 1",
