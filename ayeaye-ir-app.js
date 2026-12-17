@@ -180,3 +180,47 @@ var SYNONYMS = {"sombre": ["dark"], "chaleureux": ["warm"], "chaleureuse": ["war
 
   render();
 })();
+
+/* Let the title mascot look toward a mouse without reacting to touch. */
+(function () {
+  "use strict";
+
+  var face = document.querySelector(".title-face");
+  if (!face) return;
+  var pupils = Array.from(face.querySelectorAll(".title-face-pupil"), function (pupil) {
+    var center = pupil.querySelector("circle");
+    return { node: pupil, x: center.cx.baseVal.value, y: center.cy.baseVal.value };
+  });
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reach = 7; // SVG units. Pupil radius plus reach stays inside either eye.
+  var frame = 0;
+  var x, y;
+
+  function look() {
+    frame = 0;
+    var matrix = face.getScreenCTM();
+    if (!matrix) return;
+    var cursor = new DOMPoint(x, y).matrixTransform(matrix.inverse());
+    pupils.forEach(function (eye) {
+      var dx = cursor.x - eye.x, dy = cursor.y - eye.y;
+      var factor = reach / Math.max(52, Math.hypot(dx, dy));
+      eye.node.style.transform = "translate(" + (dx * factor) + "px, " + (dy * factor) + "px)";
+    });
+  }
+
+  function reset() {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
+    pupils.forEach(function (eye) { eye.node.style.removeProperty("transform"); });
+  }
+
+  window.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+    x = event.clientX;
+    y = event.clientY;
+    if (!frame) frame = window.requestAnimationFrame(look);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", reset);
+  window.addEventListener("blur", reset);
+  reducedMotion.addEventListener("change", reset);
+})();
